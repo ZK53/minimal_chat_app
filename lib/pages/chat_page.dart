@@ -48,7 +48,7 @@ class ChatPage extends StatelessWidget {
 
   Widget _buildMessageList() {
     String senderID = _authService.getCurrentUser()!.uid;
-    return StreamBuilder(
+    return StreamBuilder<QuerySnapshot<Object?>>(
       stream: _chatService.getMessages(senderID, recieverID),
       builder: (context, snapshot) {
         // error
@@ -61,11 +61,21 @@ class ChatPage extends StatelessWidget {
           return Center(child: Text("Loading..."));
         }
 
-        // return list view
-        return ListView(
-          children: snapshot.data!.docs
-              .map((doc) => _buildMessageItem(doc))
-              .toList(),
+        final messages = snapshot.data?.docs ?? const [];
+
+        if (messages.isEmpty) {
+          return Center(child: Text("No messages yet"));
+        }
+
+        // The list is reversed so the newest message (last in the ascending
+        // query) sits at the bottom and is visible when the page opens.
+        return ListView.builder(
+          reverse: true,
+          itemCount: messages.length,
+          itemBuilder: (context, index) {
+            final doc = messages[messages.length - 1 - index];
+            return _buildMessageItem(doc);
+          },
         );
       },
     );
