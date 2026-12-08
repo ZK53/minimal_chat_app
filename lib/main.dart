@@ -1,8 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:minimal_chat_app/firebase_options.dart';
-import 'package:minimal_chat_app/auth/login_or_register.dart';
-import 'package:minimal_chat_app/themes/light_mode.dart';
+import 'package:minimal_chat_app/services/auth/auth_gate.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +15,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: LoginOrRegister(), theme: lightMode);
+    return MaterialApp(home: AuthGate());
   }
 }
+
+// TODO
+/// Makig login and register pages a form
+/// Making the validators of the TextFormField for thes forms
+/// Displaying all the errors caused by firebase authentication
