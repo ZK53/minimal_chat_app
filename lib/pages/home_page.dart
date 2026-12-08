@@ -17,7 +17,8 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: Text("Home"),
         centerTitle: true,
-        backgroundColor: Colors.grey,
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.grey,
       ),
       drawer: MyDrawer(),
       body: _buildUserList(),
