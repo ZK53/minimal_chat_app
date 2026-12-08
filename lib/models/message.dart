@@ -17,7 +17,7 @@ class Message {
 
   Map<String, dynamic> toMap() {
     return {
-      'senderId': senderID,
+      'senderID': senderID,
       'senderEmail': senderEmail,
       'recieverID': recieverID,
       'message': message,

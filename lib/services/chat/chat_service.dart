@@ -47,10 +47,7 @@ class ChatService {
   }
 
   // get messages
-  Future<Stream<QuerySnapshot<Object?>>> getMessages(
-    String userID,
-    String recieverID,
-  ) async {
+  Stream<QuerySnapshot<Object?>> getMessages(String userID, String recieverID) {
     List<String> ids = [userID, recieverID];
     ids.sort();
     String roomID = ids.join('_');
