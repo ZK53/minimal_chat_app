@@ -59,7 +59,10 @@ class HomePage extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => ChatPage(recieverEmail: userData['email']),
+              builder: (context) => ChatPage(
+                recieverEmail: userData['email'],
+                recieverID: userData['uid'],
+              ),
             ),
           );
         },
